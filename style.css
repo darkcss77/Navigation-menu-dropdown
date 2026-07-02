@@ -1,0 +1,154 @@
+:root {
+    --bg: #f1f1f0;
+    --header-bg: #ffffff;
+    --border: #e6e6e4;
+    --text: #18181b;
+    --muted: #71717a;
+    --accent: #4338ca;
+    --shadow: 0 20px 40px -12px rgba(24, 24, 27, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    color: var(--text);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+    width: 600px;
+    background: var(--header-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 14px 20px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link,
+.nav-trigger {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
+    cursor: pointer;
+    padding: 8px 10px;
+    border-radius: 8px;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+.nav-link:hover,
+.nav-trigger:hover {
+    color: var(--accent);
+    background: #4338ca0d;
+}
+
+.nav-link:focus-visible,
+.nav-trigger:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Small caret that flips when the dropdown is open — :has() reads the
+     popover's open state so no JS is needed to sync it. */
+.caret {
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid var(--muted);
+    border-bottom: 1.5px solid var(--muted);
+    transform: rotate(45deg);
+    transition: transform 0.15s ease;
+}
+
+body:has(#service-menu:popover-open) .caret {
+    transform: rotate(-135deg);
+}
+
+/* ---------- Dropdown (native popover) ---------- */
+
+/* Ties the popover's position to the button that opens it */
+.nav-trigger {
+    anchor-name: --service-anchor;
+}
+
+#service-menu {
+    /* reset the default popover chrome */
+    margin: 0;
+    padding: 6px;
+    border: 1px solid var(--border);
+    background: var(--header-bg);
+
+    position: fixed;
+    position-anchor: --service-anchor;
+    top: calc(anchor(bottom) + 8px);
+    left: anchor(left);
+
+    width: 190px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+
+    /* seamless open/close transition */
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+    transition: opacity 0.16s ease, transform 0.16s ease,
+        overlay 0.16s allow-discrete, display 0.16s allow-discrete;
+}
+
+#service-menu:popover-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+@starting-style {
+    #service-menu:popover-open {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+    }
+}
+
+.dropdown-item {
+    display: block;
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus-visible {
+    background: #4338ca0d;
+    color: var(--accent);
+    outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #service-menu {
+        transition: none;
+    }
+}

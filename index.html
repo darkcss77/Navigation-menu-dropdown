@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Popover Nav Dropdown</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <ul class="nav">
+      <li><a class="nav-link" href="#">Home</a></li>
+      <li>
+        <button class="nav-trigger" popovertarget="service-menu">
+          Service
+          <span class="caret"></span>
+        </button>
+      </li>
+      <li><a class="nav-link" href="#">About</a></li>
+      <li><a class="nav-link" href="#">Contact</a></li>
+    </ul>
+  </header>
+
+  <div id="service-menu" popover>
+    <a class="dropdown-item" href="#">Web Design</a>
+    <a class="dropdown-item" href="#">Development</a>
+    <a class="dropdown-item" href="#">Consulting</a>
+  </div>
+
+</body>
+</html>
